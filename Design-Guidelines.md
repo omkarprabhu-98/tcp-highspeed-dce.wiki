@@ -10,11 +10,11 @@ Motivation for proposing TCP-highspeed comes from the following
 **How does users achieve achieve high throughput?**
 Usually multiple parallel TCP connections are opened for this reason.
 
-*Problem*
+**Problem**
 
 This situation is not fair to other TCP users and is more aggressive as the value of n where n stands for number of parallel TCP connection opened is completely under the user's control.
 
-*Solution*
+**Solution**
 
 TCP-highspeed protocol aims to 
 * Avoid the above mentioned unfairness.
