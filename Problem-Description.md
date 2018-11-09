@@ -11,10 +11,20 @@ TCP Throughput (Mbps)| RTTs Between Losses| W |P
 10000   |             55555.5    |     83333.3   | 0.0000000002
 
 * Average Throughput             =  B bps
-* Packet size                    =  D bytes
-* Round Trip Time                =  R seconds
+* Packet size                    =  D bytes(1500)
+* Round Trip Time                =  R seconds(0.1)
 * The average congestion windows =  W
 * Drop Rate                      =  P 
+
+By statistics an average TCP throughput of B bps requires a loss event at most every B*R/(12D) round -trip times.
+
+* As can be observed at a steady packet drop rate of 1.5/w^2 with the increase in Windows size higher throughput is obtained.
+
+* The proposed algorithm proposes to give a minimal modification to TCP's increase and decrease parameters, for TCP connections with larger windows.
+
+
+
+
 
 
 
