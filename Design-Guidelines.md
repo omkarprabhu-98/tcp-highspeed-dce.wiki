@@ -21,6 +21,14 @@ TCP-highspeed protocol aims to
 * Avoid the above mentioned unfairness.
 * Use the available bandwidth more effectively.
 
+### Non Goals
+
+* To be TCP compatible(fair) in environments with very low packet drop rates. This is not a goal of the algorithm as standard TCP does not effectively utilize the available bandwidth when the packet loss rate is very low, so in such scenarios there is no harm in TCP high speed being aggressive in it's approach.
+
+* Ramping up more quickly than allowed by slow-start. The founders of the proposed algorithm believe that such a measure would lead to necessitating more explicit feedback from the routers along the path. 
+
+* Avoiding oscillations in environments with only one-way long-lived flows all with the same round-trip times.
+
 
 
 
