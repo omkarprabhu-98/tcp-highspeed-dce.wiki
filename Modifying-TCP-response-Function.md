@@ -14,4 +14,16 @@ In the slow start phase assuming that a large congestion window size has reached
 
 Highspeed TCP highlights this drawback of standard TCP and proposes to use the available bandwidth more quickly for larger congestion window sizes and very less packet loss rate. It is justified in its behaviour in terms of fairness as it is only utilizing the available bandwidth which standard TCP fails to utilize. It does not hamper of restrict standard TCP from utilizing the available bandwidth. 
 
-Moreover, Highspeed-TCP also ensures that if packet loss rate is high (highly congested network) it behaves like standard TCP to ensure fairness, as now both the protocols are trying to obtain the available bandwidth simultaneously which was not the case for lesser number of packet loss rates.  
+Moreover, Highspeed-TCP also ensures that if packet loss rate is high (highly congested network) it behaves like standard TCP to ensure fairness, as now both the protocols are trying to obtain the available bandwidth simultaneously which was not the case for lesser number of packet loss rates. 
+
+To specify a modified response function for HighSpeed TCP, three parameters are use namely
+
+* Low_Window
+* High_Window
+* High_P
+
+If the current congestion window is at most Low_Window in size then highspeed TCP response function is same as the standard TCP's response function.
+
+Else, a new response function is defined as follows
+
+`w = 0.12/p^0.835`
