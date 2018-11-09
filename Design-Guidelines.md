@@ -8,6 +8,7 @@ Motivation for proposing TCP-highspeed comes from the following
 * Perform at least as well as standard TCP in environments with moderate or high congestion(where congestion window size is not very large at the moment).
 
 **How does users achieve achieve high throughput?**
+
 Usually multiple parallel TCP connections are opened for this reason.
 
 **Problem**
