@@ -11,7 +11,7 @@ Some of the characteristics of the standard TCP are as follows
 However, the proposed congestion control algorithm resorts to addressing the above problem by improving the response function of standard TCP
 
 `Response Function: 
-The function mapping the steady-state packet drop rate to TCP's average sending rate in packets per round-trip time.'
+The function mapping the steady-state packet drop rate to TCP's average sending rate in packets per round-trip time.`
 
 
 
