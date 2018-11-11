@@ -153,8 +153,7 @@ static void hstcp_cong_avoid(struct sock *sk, u32 ack, u32 acked)
 *  The code under `if (tp->snd_cwnd>hstcp_aimd_vals[ca->ai].cwnd)` is used to check, above which row in the look up table A, the current congestion window size lies. `hstcp_aimd_vals` stores the lookup table.
 For each entry in the table traversed the ai value is increased by one which corresponds to the a(cwnd) value corresponding to the current congestion window. The condition `ac->ai<HSTCP_AIMD_MAX-1` is used to prevent the iterator from crossing the maximum size of the look up table A. `HSTCP_AIMD_MAX` is defined in the linux code as the size of the look up table A.
 
-*  The code under `if (tp->snd_cwnd>hstcp_aimd_vals[ca->ai].cwnd)` is used to check, above which row in the look up table A, the current congestion window size lies. `hstcp_aimd_vals` stores the lookup table.
-For each entry in the table traversed the ai value is increased by one which corresponds to the a(cwnd) value corresponding to the current congestion window. 
+*  Similarly The code under `if (tp->snd_cwnd<=hstcp_aimd_vals[ca->ai].cwnd)` is used to check,
 
  
 
