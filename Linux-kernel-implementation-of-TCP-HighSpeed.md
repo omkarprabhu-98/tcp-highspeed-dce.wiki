@@ -39,3 +39,24 @@ struct tcp_congestion_ops {
 };
 ```
 
+* **init()** Its called when a new socket is created and the connection was s uccessfully
+established after TCP’s 3-way handshake. It can also be called when the connection was idle for a long time.
+
+* **release()** It is called before a socket is closed to, e.g, release any memory that was allocated beyond the reserved congestion control space.
+
+* **ssthresh()** It is called once when a congestion state is entered. This method is mandatory and implements the decrease behavior.
+
+* **min_cwnd()** It is called to request the minimal allowed congestion window.
+
+* **set_state()** It is called before any congestion state is changed.
+
+* **cong_avoid()** is called for each ACK in a non-congestion state.This method is mandatory and implements the increase behavior. 
+
+* **cwnd_event()** It is called when any of the following congestion events occur. The input parameter ev can be used to denote which event has happened.
+
+* **undo_cwnd()** It is called when the congestion window was reduced previously due to wrong congestion detection based on a transient situation,e.g. reodering. A larger con-gestion window should be returned to restore the situation before the window reduction.
+
+* **pkts_acked()** It is called for each ACK that is received.
+
+
+
