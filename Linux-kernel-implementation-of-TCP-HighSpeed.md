@@ -102,7 +102,50 @@ static void hstcp_init(struct sock *sk)
 The above function is called after a tcp connection is established after a 3 way handshake.
 
 * `tp` is a variable defined with type structure type tcp_sock. It is assigned a pointer of tcp_sk(Tcp socket) type.
-* 'ca' is another pointer which points to the fixed amount of space that assigned to the socket variable passed to it to maintain congestion control state of the current tcp connection. Here we store the variable ai of the structure as another congestion control parameter in this space for future use to increase congestion window size size in the congestion avoidance phase.
+* `ca` is another pointer which points to the fixed amount of space that assigned to the socket variable passed to it to maintain congestion control state of the current tcp connection. Here we store the variable ai of the structure as another congestion control parameter in this space for future use to increase congestion window size size in the congestion avoidance phase.
+
+* `tp->snd_cwnd_clamp` stores information about the maximum possible congestion window size during the execution of the congestion control algorithm.
+
+``` javascript {.linenumbers}
+static void hstcp_cong_avoid(struct sock *sk, u32 ack, u32 acked)
+{
+	struct tcp_sock *tp = tcp_sk(sk);
+	struct hstcp *ca = inet_csk_ca(sk);
+
+	if (!tcp_is_cwnd_limited(sk))
+		return;
+
+	if (tcp_in_slow_start(tp))
+		tcp_slow_start(tp, acked);
+	else {
+		/* Update AIMD parameters.
+		 *
+		 * We want to guarantee that:
+		 *     hstcp_aimd_vals[ca->ai-1].cwnd <
+		 *     snd_cwnd <=
+		 *     hstcp_aimd_vals[ca->ai].cwnd
+		 */
+		if (tp->snd_cwnd > hstcp_aimd_vals[ca->ai].cwnd) {
+			while (tp->snd_cwnd > hstcp_aimd_vals[ca->ai].cwnd &&
+			       ca->ai < HSTCP_AIMD_MAX - 1)
+				ca->ai++;
+		} else if (ca->ai && tp->snd_cwnd <= hstcp_aimd_vals[ca->ai-1].cwnd) {
+			while (ca->ai && tp->snd_cwnd <= hstcp_aimd_vals[ca->ai-1].cwnd)
+				ca->ai--;
+		}
+
+		/* Do additive increase */
+		if (tp->snd_cwnd < tp->snd_cwnd_clamp) {
+			/* cwnd = cwnd + a(w) / cwnd */
+			tp->snd_cwnd_cnt += ca->ai + 1;
+			if (tp->snd_cwnd_cnt >= tp->snd_cwnd) {
+				tp->snd_cwnd_cnt -= tp->snd_cwnd;
+				tp->snd_cwnd++;
+			}
+		}
+	}
+}
+```
  
 
 
