@@ -39,7 +39,7 @@ struct tcp_congestion_ops {
 };
 ```
 
-* **init()** Its called when a new socket is created and the connection was s uccessfully
+* **init()** Its called when a new socket is created and the connection was successfully
 established after TCP’s 3-way handshake. It can also be called when the connection was idle for a long time.
 
 * **release()** It is called before a socket is closed to, e.g, release any memory that was allocated beyond the reserved congestion control space.
@@ -73,8 +73,36 @@ static const struct hstcp_aimd_val {
 
 ```
 The structure hstcp_aimd_val is defined to store two values namely
-* cwnd: This stands for the congestion windows column in the lookup table A for highspeed TCP
-* md:   This stores the value b in an indirect form such that current cwnd*md << 8 will give the corresponding 
+* **cwnd:** This stands for the congestion windows column in the lookup table A for highspeed TCP
+* **md:**   This stores the value b in an indirect form such that current cwnd*md << 8 will give the corresponding 
         look up table A value for b(w) corresponding to a the above cwnd.
+
+```javascript {.linenumbers}
+struct hstcp {
+	u32 ai;
+};
+
+```
+The above structure is used to store the a(w) value that will be later used as a parameter to increase congestion window size in high speed tcp during congestion avoidance phase.
+
+```javascript {.linenumbers}
+static void hstcp_init(struct sock *sk)
+{
+	struct tcp_sock *tp = tcp_sk(sk);
+	struct hstcp *ca = inet_csk_ca(sk);
+
+	ca->ai = 0;
+
+	/* Ensure the MD arithmetic works.  This is somewhat pedantic,
+	 * since I don't think we will see a cwnd this large. :) */
+	tp->snd_cwnd_clamp = min_t(u32, tp->snd_cwnd_clamp, 0xffffffff/128);
+}
+```
+
+The above function is called after a tcp connection is established after a 3 way handshake.
+
+* `tp` is a variable defined with type structure type tcp_sock. It is assigned a pointer of tcp_sk(Tcp socket) type.
+* 'ca' is another pointer which points to the fixed amount of space that assigned to the socket variable passed to it to maintain congestion control state of the current tcp connection. Here we store the variable ai of the structure as another congestion control parameter in this space for future use to increase congestion window size size in the congestion avoidance phase.
+ 
 
 
