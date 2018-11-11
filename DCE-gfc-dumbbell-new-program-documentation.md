@@ -36,8 +36,20 @@
 
     ```
 
-- Run the ss command for the process running linux stack 
+- Run the ss command for the process running Linux stack
     ```cpp
     static void GetSSStats (Ptr<Node> node, Time at, std::string stack)
-
     ```
+
+### Main function
+Brief Overview
+
+1. Initially all variables pertaining to protocol, queue management algorithm, data  packet size, etc. are defined
+2. Configurations are set for ns-3 environment
+3. The dumbbell topology is created with 5 nodes each of left of one and right of another router
+    (5) -- (1) -- (1) -- (5)
+4. Point to point connections (i.e. router to router and router to leafs/nodes) between nodes are set as shown above. Also for each connection, delay and data rate is set.
+5. Installation of linux/ns3 stacks on nodes and routers depending on which environment is current set (i.e. depending on the stack variable)
+6. Static routing is configured for both the environments
+7. Configurations mentioned in step 1 for linux environment
+8. 
