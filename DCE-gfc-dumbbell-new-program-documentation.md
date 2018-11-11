@@ -48,8 +48,15 @@ Brief Overview
 2. Configurations are set for ns-3 environment
 3. The dumbbell topology is created with 5 nodes each of left of one and right of another router
     (5) -- (1) -- (1) -- (5)
-4. Point to point connections (i.e. router to router and router to leafs/nodes) between nodes are set as shown above. Also for each connection, delay and data rate is set.
-5. Installation of linux/ns3 stacks on nodes and routers depending on which environment is current set (i.e. depending on the stack variable)
+4. Point to point connections (i.e. router to router and router to leafs/nodes) between nodes are set up as shown above. Also for each connection, delay and data rate is set.
+5. Installation of linux/ns3 stacks on nodes and routers depending on which environment is currently used (i.e. depending on the stack variable)
 6. Static routing is configured for both the environments
 7. Configurations mentioned in step 1 for linux environment
-8. 
+8. Names of the files for storing log data is specified
+9. Queue configurations (queue management and tracing queue size) for buffers in routers are specified.
+10. Installation of PacketSink and BulkSend
+
+    For ns-3: For BulkSend you also include the CwndChange function for it to log the cwnd value as soon as it changes
+
+    For linux: The cwnd value is logged (fethed later by a script) every 0.01 seconds using the GetSSStats function
+11. Simutation specifics
