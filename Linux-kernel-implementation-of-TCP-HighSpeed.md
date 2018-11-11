@@ -12,15 +12,30 @@ A connection is in this state if no congestion is sensed.
 * **TCP_CA_Recovery** Else if a second duplicated ACK is received, TCP_CA_Recover y is entered. When entering recovery state, a new Slow Start threshold ssthresh is requested from the congestion control algorithm. During recovery the congestion window is (step-wise) reduced to ssthresh.
 
 * **TCP_CA_LOSS** The TCP_CA_Loss state is entered when congestion is detected due to an RTO. In this case all data in flight are assumed to be lost and the congestion window is reset to a minimum value.
- 
- 
 
+We can implement our own custom congestion control schemes as part of the kernel code. This is then dynamically loaded during the run time with a need for a restart.
 
+A structure is defined in the Linux kernel module to implement congestion control algorithms using this structure as plug-able modules. The structure is defined in the `/include/net/tcp.h` file.
 
-
+### Definition of the congestion control structure
 
 ```javascript {.line-numbers}
-function add(x, y) {
-  return x + y
-}
+struct tcp_congestion_ops {
+	struct list_head list;
+	void (*init)(struct sock *sk);
+	void (*release)(struct sock *sk);
+	u32 (*ssthresh)(struct sock *sk);
+	u32 (*min_cwnd)(struct sock *sk);
+	void (*cong_avoid)(struct sock *sk, u32 ack,
+					     u32 rtt, u32 in_flight, int good_ack);
+	void (*rtt_sample)(struct sock *sk, u32 usrtt);
+	void (*set_state)(struct sock *sk, u8 newstate);
+	void (*cwnd_event)(struct sock *sk, enum tcp_ca_event ev);
+	u32 (*undo_cwnd)(struct sock *sk);
+	void (*pkts_acked)(struct sock *sk, u32 num_acked);
+	void (*get_info)(struct sock *sk, u32 ext, struct sk_buff *skb);
+	char name[TCP_CA_NAME_MAX];
+	struct module *owner;
+};
 ```
+
