@@ -61,7 +61,20 @@ established after TCP’s 3-way handshake. It can also be called when the connec
 
 The following section describes the TCP highspeed implementation of the Linux kernel
 
- 
+```javascript {.linenumbers}
+static const struct hstcp_aimd_val {
+	unsigned int cwnd;
+	unsigned int md;
+} hstcp_aimd_vals[] = {
+	{     38,  128, /*  0.50 */ },
+	{    118,  112, /*  0.44 */ },
+	{    221,  104, /*  0.41 */ },
+        --------The remaining--------
 
+```
+The structure hstcp_aimd_val is defined to store two values namely
+* cwnd: This stands for the congestion windows column in the lookup table A for highspeed TCP
+* md:   This stores the value b in an indirect form such that current cwnd*md << 8 will give the corresponding 
+        look up table A value for b(w) corresponding to a the above cwnd.
 
 
