@@ -157,7 +157,17 @@ For each entry in the table traversed the ai value is increased by one which cor
 
 * **It is important to note here that ca->ai value is incremented under a while loop under each of these for loops.The while loop is run until an entry that is just greater than or equal to the current congestion window size is found in the look up table A. The corresponding a(w) value will be of significance as explained subsequently.**
  
-* The code under the next if condition does an additive increase to the current congestion window if its permitted(i.e the current congestion window size is lesser than the maximum allowed congestion window size `tp->snd_cwnd_clamp`).To implement `cwnd = cwnd + a(w)/cwnd`, the methadology used by the program is to wait for current 'cwnd' number of ACKS and increase by a(w) amount the congestion window.
+* **The code under the next if condition does an additive increase to the current congestion window if its permitted(i.e the current congestion window size is lesser than the maximum allowed congestion window size `tp->snd_cwnd_clamp`).To implement `cwnd = cwnd + a(w)/cwnd`, the methadology used by the program is as follows.
+tp->snd_cwnd_cnt is a congestion control state variable that stores the fraction of the cwnd by which, for each ACK recieved in congestion avoidance phase, the cwnd should be increased. Let us take a small example. Say the congestion window size=4, and the a(w) value is 2 for this congestion window. Hence, the congestion window should increase by 2/4 after each ACK. This is equivalent to saying that after 2 ACK's and not 4 ACK's(standard TCP) the congestion window increases by one. Hence after 4 ACKS the congestion window increases by 4*(2/4) amount which is 2.This is what is desired. The same analogy is implemented in the linux code. Whenever an ACK is received the congestion avoidance function is triggered. This function then computes the a(w) for the current congestion window. After this computation, under the additive increase if loop the snd_cwnd_cnt is increased by a(w)(in our example above a(w) was 2). This variable continues to be incremented in multiples of a(w) till it equals the congestion window size. At this point the if condition below is executed
+```javascript {.linenumbers}
+if (tp->snd_cwnd_cnt >= tp->snd_cwnd) {
+	tp->snd_cwnd_cnt -= tp->snd_cwnd;
+	tp->snd_cwnd++;
+}
+```
+What this code does essentially is to increase the cnd_cwnd by one at this point.Note that this point is earlier than the case where we wait for all the ACKS to arrive as snd_cwnd_cnt is increased in multiples of a(w) and not 1.
+Moreover, the tp->snd_cwnd_cnt is decreased by the current congestion window size as an increment of cwnd has been performed already.
+**
 
 
 
