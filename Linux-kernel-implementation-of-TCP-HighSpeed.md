@@ -146,6 +146,12 @@ static void hstcp_cong_avoid(struct sock *sk, u32 ack, u32 acked)
 	}
 }
 ```
+
+* `tcp_in_slow_start(tp)` returns true if finite state machine executing congestion control is currently in the slow start phase.
+* if not in slow start then the congestion avoidance code is executed. Here the AIMD parameters are modified. 
+
+*  The code under `if (tp->snd_cwnd>hstcp_aimd_vals[ca->ai].cwnd)` is used to check, above which row in the look up table A, the current congestion window size lies. `hstcp_aimd_vals` stores the lookup table.
+For each entry in the table traversed the ai value is increased by one which corresponds to the a(cwnd) value corresponding to the current congestion window.
  
 
 
