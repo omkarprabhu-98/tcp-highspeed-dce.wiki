@@ -162,8 +162,17 @@ For each entry in the table traversed the ai value is increased by one which cor
 
 
 ```javascript {.linenumbers}
+static u32 hstcp_ssthresh(struct sock *sk)
+{
+	const struct tcp_sock *tp = tcp_sk(sk);
+	const struct hstcp *ca = inet_csk_ca(sk);
 
+	/* Do multiplicative decrease */
+	return max(tp->snd_cwnd - ((tp->snd_cwnd * hstcp_aimd_vals[ca->ai].md) >> 8), 2U);
+}
 ```
+
+* The above snippet is used to reduce the congestion window size by b(w) whenever a packet loss is encountered. ie, `cwnd=(1-b(w))*cwnd`.
 
  
 
