@@ -153,7 +153,17 @@ static void hstcp_cong_avoid(struct sock *sk, u32 ack, u32 acked)
 *  The code under `if (tp->snd_cwnd>hstcp_aimd_vals[ca->ai].cwnd)` is used to check, above which row in the look up table A, the current congestion window size lies. `hstcp_aimd_vals` stores the lookup table.
 For each entry in the table traversed the ai value is increased by one which corresponds to the a(cwnd) value corresponding to the current congestion window. The condition `ac->ai<HSTCP_AIMD_MAX-1` is used to prevent the iterator from crossing the maximum size of the look up table A. `HSTCP_AIMD_MAX` is defined in the linux code as the size of the look up table A.
 
-*  Similarly The code under `if (tp->snd_cwnd<=hstcp_aimd_vals[ca->ai].cwnd)` is used to check,
+*  Similarly, The code under `if (tp->snd_cwnd<=hstcp_aimd_vals[ca->ai].cwnd)` is used to ensure that `hstcp_aimd_vals[ca->ai-1].cwnd <snd_cwnd <=hstcp_aimd_vals[ca->ai].cwnd`.
+
+* **It is important to note here that ca->ai value is incremented under a while loop under each of these for loops.The while loop is run until an entry that is just greater than or equal to the current congestion window size is found in the look up table A. The corresponding a(w) value will be of significance as explained subsequently.**
+ 
+* The code under the next if condition does an additive increase to the current congestion window if its permitted(i.e the current congestion window size is lesser than the maximum allowed congestion window size `tp->snd_cwnd_clamp`).To implement `cwnd = cwnd + a(w)/cwnd`, the methadology used by the program is to wait for current 'cwnd' number of ACKS and increase by a(w) amount the congestion window.
+
+
+
+```javascript {.linenumbers}
+
+```
 
  
 
