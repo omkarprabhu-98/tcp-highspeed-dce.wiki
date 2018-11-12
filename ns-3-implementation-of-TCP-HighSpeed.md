@@ -3,7 +3,7 @@
 * TableLookupB: The mapping gives **md** value for a window (unlike Linux implementation md<<8 isn't stored in ns-3).
 ## Functions in ns-3 implementation of TCP HighSpeed
 ### Congestion Avoidance
-
+The purpose of this function is to implement `cwnd = cwnd + a(w)/cwnd`
 ```cpp
  void
  TcpHighSpeed::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
