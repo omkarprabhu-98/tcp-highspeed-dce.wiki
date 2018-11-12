@@ -181,7 +181,7 @@ static u32 hstcp_ssthresh(struct sock *sk)
 }
 ```
 
-* The above snippet is used to reduce the congestion window size by b(w) whenever a packet loss is encountered. ie, `cwnd=(1-b(w))*cwnd`.
+* The above snippet is used to reduce the congestion window size by b(w) whenever a packet loss is encountered. ie, `cwnd=(1-b(w))*cwnd`.hstcp_aimd_vals[ca->ai].md returns the value corresponding to the current row chosen for the congestion window. Then a bit wise right shift operation is done to extract b(w) and perform the decrease in congestion window.
 
  
 
