@@ -1,1 +1,55 @@
-A Brief Introduction On TCP Congestion Control Implementation in ns-3
+## Lookup tables in ns-3 implementation of TCP HighSpeed
+* TableLookupA
+* TableLookupB
+## Functions in ns-3 implementation of TCP HighSpeed
+### Congestion Avoidance
+
+```
+ void
+ TcpHighSpeed::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
+ {
+   NS_LOG_FUNCTION (this << tcb << segmentsAcked);
+ 
+   uint32_t segCwnd = tcb->GetCwndInSegments ();
+   uint32_t oldCwnd = segCwnd;
+ 
+   if (segmentsAcked > 0)
+     {
+       uint32_t coeffA = TableLookupA (segCwnd);
+       m_ackCnt += segmentsAcked * coeffA;
+     }
+ 
+   while (m_ackCnt >= segCwnd)
+     {
+       m_ackCnt -= segCwnd;
+       segCwnd += 1;
+     }
+ 
+   if (segCwnd != oldCwnd)
+     {
+       tcb->m_cWnd = segCwnd * tcb->m_segmentSize;
+       NS_LOG_INFO ("In CongAvoid, updated to cwnd " << tcb->m_cWnd <<
+                    " ssthresh " << tcb->m_ssThresh);
+     }
+ }
+
+```
+### Get ssthresh
+```
+ uint32_t
+ TcpHighSpeed::GetSsThresh (Ptr<const TcpSocketState> tcb,
+                            uint32_t bytesInFlight)
+ {
+   NS_LOG_FUNCTION (this << tcb << bytesInFlight);
+ 
+   uint32_t segCwnd = bytesInFlight / tcb->m_segmentSize;
+ 
+   double b = 1.0 - TableLookupB (segCwnd);
+   uint32_t ssThresh = static_cast<uint32_t> (std::max (2.0, segCwnd * b));
+ 
+   NS_LOG_DEBUG ("Calculated b(w) = " << b <<
+                 " resulting (in segment) ssThresh=" << ssThresh);
+ 
+   return ssThresh * tcb->m_segmentSize;
+ }
+```
