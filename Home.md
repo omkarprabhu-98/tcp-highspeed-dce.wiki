@@ -12,3 +12,4 @@ This wiki is devoted to summarize [RFC-3649-HighSpeed TCP for Large Congestion W
 Documentation of programs
 - [dce-gfc-dumbbell-new.cc](https://github.com/omkarprabhu-98/tcp-highspeed-dce/wiki/DCE-gfc-dumbbell-new-program-documentation)
 - [Linux implementation of TCP HighSpeed](https://github.com/omkarprabhu-98/tcp-highspeed-dce/wiki/Linux-kernel-implementation-of-TCP-HighSpeed)
+- [ns-3 implementation of TCP HighSpeed](https://github.com/omkarprabhu-98/tcp-highspeed-dce/wiki/ns-3-implementation-of-TCP-HighSpeed)
