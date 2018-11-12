@@ -19,7 +19,7 @@ A structure is defined in the Linux kernel module to implement congestion contro
 
 ### Definition of the congestion control structure
 
-```javascript {.line-numbers}
+```c {.line-numbers}
 struct tcp_congestion_ops {
 	struct list_head list;
 	void (*init)(struct sock *sk);
@@ -61,7 +61,7 @@ established after TCP’s 3-way handshake. It can also be called when the connec
 
 The following section describes the TCP highspeed implementation of the Linux kernel
 
-```javascript {.linenumbers}
+```c {.linenumbers}
 static const struct hstcp_aimd_val {
 	unsigned int cwnd;
 	unsigned int md;
@@ -77,7 +77,7 @@ The structure hstcp_aimd_val is defined to store two values namely
 * **md:**   This stores the value b in an indirect form such that current cwnd*md << 8 will give the corresponding 
         look up table A value for b(w) corresponding to a the above cwnd.
 
-```javascript {.linenumbers}
+```c {.linenumbers}
 struct hstcp {
 	u32 ai;
 };
@@ -85,7 +85,7 @@ struct hstcp {
 ```
 The above structure is used to store the a(w) value that will be later used as a parameter to increase congestion window size in high speed tcp during congestion avoidance phase.
 
-```javascript {.linenumbers}
+```c {.linenumbers}
 static void hstcp_init(struct sock *sk)
 {
 	struct tcp_sock *tp = tcp_sk(sk);
@@ -106,7 +106,7 @@ The above function is called after a tcp connection is established after a 3 way
 
 * `tp->snd_cwnd_clamp` stores information about the maximum possible congestion window size during the execution of the congestion control algorithm.
 
-``` javascript {.linenumbers}
+``` c {.linenumbers}
 static void hstcp_cong_avoid(struct sock *sk, u32 ack, u32 acked)
 {
 	struct tcp_sock *tp = tcp_sk(sk);
@@ -159,7 +159,7 @@ For each entry in the table traversed the ai value is increased by one which cor
  
 * The code under the next if condition does an additive increase to the current congestion window if its permitted(i.e the current congestion window size is lesser than the maximum allowed congestion window size `tp->snd_cwnd_clamp`).To implement `cwnd = cwnd + a(w)/cwnd`, the methadology used by the program is as follows.
 tp->snd_cwnd_cnt is a congestion control state variable that stores the fraction of the cwnd by which, for each ACK recieved in congestion avoidance phase, the cwnd should be increased. Let us take a small example. Say the congestion window size=4, and the a(w) value is 2 for this congestion window. Hence, the congestion window should increase by 2/4 after each ACK. This is equivalent to saying that after 2 ACK's and not 4 ACK's(standard TCP) the congestion window increases by one. Hence after 4 ACKS the congestion window increases by 4*(2/4) amount which is 2.This is what is desired. The same analogy is implemented in the linux code. Whenever an ACK is received the congestion avoidance function is triggered. This function then computes the a(w) for the current congestion window. After this computation, under the additive increase if loop the snd_cwnd_cnt is increased by a(w)(in our example above a(w) was 2). This variable continues to be incremented in multiples of a(w) till it equals the congestion window size. At this point the if condition below is executed
-```javascript {.linenumbers}
+```c {.linenumbers}
 if (tp->snd_cwnd_cnt >= tp->snd_cwnd) {
 	tp->snd_cwnd_cnt -= tp->snd_cwnd;
 	tp->snd_cwnd++;
@@ -170,7 +170,7 @@ Moreover, the tp->snd_cwnd_cnt is decreased by the current congestion window siz
 
 
 
-```javascript {.linenumbers}
+```c {.linenumbers}
 static u32 hstcp_ssthresh(struct sock *sk)
 {
 	const struct tcp_sock *tp = tcp_sk(sk);
