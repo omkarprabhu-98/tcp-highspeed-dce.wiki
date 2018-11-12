@@ -1,6 +1,6 @@
 ## Lookup tables in ns-3 implementation of TCP HighSpeed
-* TableLookupA
-* TableLookupB
+* TableLookupA: The mapping gives **cwnd** value.
+* TableLookupB: The mapping gives **md** value for a window (unlike Linux implementation md<<8 isn't stored in ns-3).
 ## Functions in ns-3 implementation of TCP HighSpeed
 ### Congestion Avoidance
 
