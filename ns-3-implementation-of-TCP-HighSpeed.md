@@ -35,6 +35,9 @@
 
 ```
 ### Get ssthresh
+This function is used to reduce the congestion window size by b(w) whenever a packet loss is encountered. 
+Essentially, the following action is carried out by this function.
+`cwnd = (1-b(w))*cwnd` 
 ```cpp
  uint32_t
  TcpHighSpeed::GetSsThresh (Ptr<const TcpSocketState> tcb,
