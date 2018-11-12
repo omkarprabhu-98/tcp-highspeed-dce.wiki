@@ -4,7 +4,7 @@
 ## Functions in ns-3 implementation of TCP HighSpeed
 ### Congestion Avoidance
 
-```
+```cpp
  void
  TcpHighSpeed::CongestionAvoidance (Ptr<TcpSocketState> tcb, uint32_t segmentsAcked)
  {
@@ -35,7 +35,7 @@
 
 ```
 ### Get ssthresh
-```
+```cpp
  uint32_t
  TcpHighSpeed::GetSsThresh (Ptr<const TcpSocketState> tcb,
                             uint32_t bytesInFlight)
